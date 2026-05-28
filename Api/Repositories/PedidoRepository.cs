@@ -13,31 +13,31 @@ namespace Api.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Cliente>> GetAllAsync()
+        public async Task<IEnumerable<Pedido>> GetAllAsync()
         {
-            return await _context.Clientes.ToListAsync();
+            return await _context.Pedidos.ToListAsync();
         }
 
-        public async Task<Cliente?> GetByIdAsync(int id)
+        public async Task<Pedido?> GetByIdAsync(int id)
         {
-            return await _context.Clientes.FindAsync(id);
+            return await _context.Pedidos.FindAsync(id);
         }
 
-        public async Task AddAsync(Cliente cliente)
+        public async Task AddAsync(Pedido pedido)
         {
-            _context.Clientes.Add(cliente);
+            _context.Pedidos.Add(pedido);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Cliente cliente)
+        public async Task UpdateAsync(Pedido pedido)
         {
-            _context.Entry(cliente).State = EntityState.Modified;
+            _context.Entry(pedido).State = EntityState.Modified;
             await _context.SaveChangesAsync();
         }
 
-        public async Task DeleteAsync(Cliente cliente)
+        public async Task DeleteAsync(Pedido pedido)
         {
-            _context.Clientes.Remove(cliente);
+            _context.Pedidos.Remove(pedido);
             await _context.SaveChangesAsync();
         }
 

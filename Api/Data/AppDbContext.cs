@@ -11,14 +11,21 @@ namespace Api.Data
 
         public DbSet<Cliente> Clientes { get; set; }
         public DbSet<Producto> Productos { get; set; }
+        public DbSet<Pedido> Pedidos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
             
-            // Map models to specific tables matching the schema
             modelBuilder.Entity<Cliente>().ToTable("Clientes");
-            modelBuilder.Entity<Producto>().ToTable("Producto");
+            modelBuilder.Entity<Producto>().ToTable("Productos");
+            modelBuilder.Entity<Pedido>(entity =>
+            {
+                entity.ToTable("Pedidos");
+                entity.HasKey(e => e.ID);
+                entity.Property(e => e.IdCliente).HasColumnName("Id_Cliente");
+                entity.Property(e => e.Total).HasColumnName("total");
+            }); ;
         }
     }
 }

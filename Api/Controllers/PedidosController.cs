@@ -9,51 +9,51 @@ namespace Api.Controllers
     [ApiController]
     public class PedidosController : ControllerBase
     {
-        private readonly IClienteService _clienteService;
+        private readonly IPedidoService _pedidoService;
 
-        public PedidosController(IClienteService clienteService)
+        public PedidosController(IPedidoService pedidoService)
         {
-            _clienteService = clienteService;
+            _pedidoService = pedidoService;
         }
 
         // GET: api/Pedidos
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Cliente>>> GetClientes()
+        public async Task<ActionResult<IEnumerable<Pedido>>> GetPedidos()
         {
-            var clientes = await _clienteService.GetAllClientesAsync();
-            return Ok(clientes);
+            var pedido = await _pedidoService.GetAllPedidosAsync();
+            return Ok(pedido);
         }
 
         // GET: api/Pedidos/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Cliente>> GetCliente(int id)
+        public async Task<ActionResult<Pedido>> GetPedido(int id)
         {
-            var cliente = await _clienteService.GetClienteByIdAsync(id);
+            var Pedido = await _pedidoService.GetPedidoByIdAsync(id);
 
-            if (cliente == null)
+            if (Pedido == null)
             {
                 return NotFound();
             }
 
-            return cliente;
+            return Pedido;
         }
 
         // PUT: api/Pedidos/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutCliente(int id, Cliente cliente)
+        public async Task<IActionResult> PutPedido(int id, Pedido Pedido)
         {
-            if (id != cliente.ID)
+            if (id != Pedido.ID)
             {
                 return BadRequest();
             }
 
             try
             {
-                await _clienteService.UpdateClienteAsync(cliente);
+                await _pedidoService.UpdatePedidoAsync(Pedido);
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!_clienteService.ClienteExists(id))
+                if (!_pedidoService.PedidoExists(id))
                 {
                     return NotFound();
                 }
@@ -68,32 +68,30 @@ namespace Api.Controllers
 
         // POST: api/Pedidos
         [HttpPost]
-        public async Task<ActionResult<Cliente>> PostCliente(CreateClienteDto cliente)
+        public async Task<ActionResult<Pedido>> PostPedido(CreatePedidoDto pedido)
         {
-            Cliente clienteEntity = new Cliente
+            Pedido pedidoEntity = new Pedido
             {
-                Nombre = cliente.Nombre,
-                Apellido = cliente.Apellido,
-                TipoDocumento = cliente.TipoDocumento,
-                Documento = cliente.Documento
+                IdCliente = pedido.IdCliente,
+                Total = pedido.Total,
             };
 
-            var newCliente = await _clienteService.CreateClienteAsync(clienteEntity);
+            var newCliente = await _pedidoService.CreatePedidoAsync(pedidoEntity);
 
-            return CreatedAtAction(nameof(GetCliente), new { id = newCliente.ID }, newCliente);
+            return CreatedAtAction(nameof(GetPedido), new { id = newCliente.ID }, newCliente);
         }
 
         // DELETE: api/Pedidos/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCliente(int id)
+        public async Task<IActionResult> DeletePedido(int id)
         {
-            var cliente = await _clienteService.GetClienteByIdAsync(id);
-            if (cliente == null)
+            var Pedido = await _pedidoService.GetPedidoByIdAsync(id);
+            if (Pedido == null)
             {
                 return NotFound();
             }
 
-            await _clienteService.DeleteClienteAsync(id);
+            await _pedidoService.DeletePedidoAsync(id);
 
             return NoContent();
         }

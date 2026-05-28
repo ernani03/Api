@@ -5,44 +5,44 @@ namespace Api.Services
 {
     public class PedidoService : IPedidoService
     {
-        private readonly IClienteRepository _repository;
+        private readonly IPedidoRepository _repository;
 
-        public PedidoService(IClienteRepository repository)
+        public PedidoService(IPedidoRepository repository)
         {
             _repository = repository;
         }
 
-        public async Task<IEnumerable<Cliente>> GetAllClientesAsync()
+        public async Task<IEnumerable<Pedido>> GetAllPedidosAsync()
         {
             return await _repository.GetAllAsync();
         }
 
-        public async Task<Cliente?> GetClienteByIdAsync(int id)
+        public async Task<Pedido?> GetPedidoByIdAsync(int id)
         {
             return await _repository.GetByIdAsync(id);
         }
 
-        public async Task<Cliente> CreateClienteAsync(Cliente cliente)
+        public async Task<Pedido> CreatePedidoAsync(Pedido pedido)
         {
-            await _repository.AddAsync(cliente);
-            return cliente;
+            await _repository.AddAsync(pedido);
+            return pedido;
         }
 
-        public async Task UpdateClienteAsync(Cliente cliente)
+        public async Task UpdatePedidoAsync(Pedido pedido)
         {
-            await _repository.UpdateAsync(cliente);
+            await _repository.UpdateAsync(pedido);
         }
 
-        public async Task DeleteClienteAsync(int id)
+        public async Task DeletePedidoAsync(int id)
         {
-            var cliente = await _repository.GetByIdAsync(id);
-            if (cliente != null)
+            var pedido = await _repository.GetByIdAsync(id);
+            if (pedido != null)
             {
-                await _repository.DeleteAsync(cliente);
+                await _repository.DeleteAsync(pedido);
             }
         }
 
-        public bool ClienteExists(int id)
+        public bool PedidoExists(int id)
         {
             return _repository.Exists(id);
         }

@@ -4,11 +4,11 @@ namespace Api.Repositories
 {
     public interface IPedidoRepository
     {
-        Task<IEnumerable<Cliente>> GetAllAsync();
-        Task<Cliente?> GetByIdAsync(int id);
-        Task AddAsync(Cliente cliente);
-        Task UpdateAsync(Cliente cliente);
-        Task DeleteAsync(Cliente cliente);
+        Task<IEnumerable<Pedido>> GetAllAsync();
+        Task<Pedido?> GetByIdAsync(int id);
+        Task AddAsync(Pedido pedido);
+        Task UpdateAsync(Pedido pedido);
+        Task DeleteAsync(Pedido pedido);
         bool Exists(int id);
     }
 }

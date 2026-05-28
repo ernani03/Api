@@ -4,11 +4,11 @@ namespace Api.Services
 {
     public interface IPedidoService
     {
-        Task<IEnumerable<Cliente>> GetAllClientesAsync();
-        Task<Cliente?> GetClienteByIdAsync(int id);
-        Task<Cliente> CreateClienteAsync(Cliente cliente);
-        Task UpdateClienteAsync(Cliente cliente);
-        Task DeleteClienteAsync(int id);
-        bool ClienteExists(int id);
+        Task<IEnumerable<Pedido>> GetAllPedidosAsync();
+        Task<Pedido?> GetPedidoByIdAsync(int id);
+        Task<Pedido> CreatePedidoAsync(Pedido pedido);
+        Task UpdatePedidoAsync(Pedido pedido);
+        Task DeletePedidoAsync(int id);
+        bool PedidoExists(int id);
     }
 }

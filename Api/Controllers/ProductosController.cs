@@ -2,6 +2,7 @@ using Api.Models;
 using Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace Api.Controllers
 {
@@ -68,9 +69,16 @@ namespace Api.Controllers
 
         // POST: api/Productos
         [HttpPost]
-        public async Task<ActionResult<Producto>> PostProducto(Producto producto)
+        public async Task<ActionResult<Producto>> PostProducto(CreateProductoDto producto)
         {
-            var newProducto = await _productoService.CreateProductoAsync(producto);
+            var productoEntity = new Producto
+            {
+                Codigo = producto.Codigo,
+                Descripcion = producto.Descripcion,
+                UnidadMedida = producto.UnidadMedida,
+                Precio = producto.Precio
+            };
+            var newProducto = await _productoService.CreateProductoAsync(productoEntity);
 
             return CreatedAtAction(nameof(GetProducto), new { id = newProducto.ID }, newProducto);
         }
