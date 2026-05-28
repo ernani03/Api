@@ -68,9 +68,17 @@ namespace Api.Controllers
 
         // POST: api/Clientes
         [HttpPost]
-        public async Task<ActionResult<Cliente>> PostCliente(Cliente cliente)
+        public async Task<ActionResult<Cliente>> PostCliente(CreateClienteDto cliente)
         {
-            var newCliente = await _clienteService.CreateClienteAsync(cliente);
+            Cliente clienteEntity = new Cliente
+            {
+                Nombre = cliente.Nombre,
+                Apellido = cliente.Apellido,
+                TipoDocumento = cliente.TipoDocumento,
+                Documento = cliente.Documento
+            };
+
+            var newCliente = await _clienteService.CreateClienteAsync(clienteEntity);
 
             return CreatedAtAction(nameof(GetCliente), new { id = newCliente.ID }, newCliente);
         }
