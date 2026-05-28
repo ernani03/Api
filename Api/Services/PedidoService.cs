@@ -46,5 +46,30 @@ namespace Api.Services
         {
             return _repository.Exists(id);
         }
+
+        public async Task<IEnumerable<PedidoDetalle>> GetPedidoDetallesByIdPedidoAsync(int id)
+        {
+            return await _repository.GetDetalleByIdPedidoAsync(id);
+        }
+
+        public async Task<PedidoDetalle> CreatePedidoDetalleAsync(PedidoDetalle pedidoDetalle)
+        {
+            await _repository.AddDetalleAsync(pedidoDetalle);
+            return pedidoDetalle;
+        }
+
+        public async Task<PedidoDetalle?> GetPedidoDetalleByIdAsync(int id)
+        {
+            return await _repository.GetDetalleByIdAsync(id);
+        }
+
+        public async Task DeletePedidoDetalleAsync(int id)
+        {
+            var pedido = await _repository.GetDetalleByIdAsync(id);
+            if (pedido != null)
+            {
+                await _repository.DeleteDetalleAsync(pedido);
+            }
+        }
     }
 }

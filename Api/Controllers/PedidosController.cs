@@ -95,5 +95,51 @@ namespace Api.Controllers
 
             return NoContent();
         }
+
+        // GET: api/Pedidos/PedidosDetalle/5
+        [HttpGet("PedidosDetalle/{idPedido}")]
+        public async Task<ActionResult<IEnumerable<PedidoDetalle>>> GetPedidoDetallePorId(int idPedido)
+        {
+            var Pedido = await _pedidoService.GetPedidoDetallesByIdPedidoAsync(idPedido);
+
+            if (Pedido == null || !Pedido.Any())
+            {
+                return NotFound();
+            }
+
+            return Ok(Pedido);
+        }
+
+        // POST: api/Pedidos/PedidosDetalle
+        [HttpPost("PedidosDetalle")]
+        public async Task<ActionResult<Pedido>> PostPedidoDetalle(PedidoDetalleDto pedido)
+        {
+            PedidoDetalle pedidoEntity = new PedidoDetalle
+            {
+                IdPedido = pedido.IdPedido,
+                IdProducto = pedido.IdProducto,
+                Cantidad = pedido.Cantidad,
+                Precio = pedido.Precio
+            };
+
+            var newCliente = await _pedidoService.CreatePedidoDetalleAsync(pedidoEntity);
+
+            return CreatedAtAction(nameof(GetPedido), new { id = newCliente.ID }, newCliente);
+        }
+
+        // DELETE: api/Pedidos/5
+        [HttpDelete("PedidosDetalle/{id}")]
+        public async Task<IActionResult> DeletePedidoDetalle(int id)
+        {
+            var Pedido = await _pedidoService.GetPedidoDetalleByIdAsync(id);
+            if (Pedido == null)
+            {
+                return NotFound();
+            }
+
+            await _pedidoService.DeletePedidoDetalleAsync(id);
+
+            return NoContent();
+        }
     }
 }

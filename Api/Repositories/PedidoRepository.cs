@@ -45,5 +45,27 @@ namespace Api.Repositories
         {
             return _context.Clientes.Any(e => e.ID == id);
         }
+         
+        public async Task<IEnumerable<PedidoDetalle>> GetDetalleByIdPedidoAsync(int id)
+        {
+            return await _context.PedidosDetalle.AsNoTracking().Where(x => x.IdPedido == id).ToListAsync();
+        }
+
+        public async Task AddDetalleAsync(PedidoDetalle pedido)
+        {
+            _context.PedidosDetalle.Add(pedido);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<PedidoDetalle?> GetDetalleByIdAsync(int id)
+        {
+            return await _context.PedidosDetalle.FindAsync(id);
+        }
+
+        public async Task DeleteDetalleAsync(PedidoDetalle pedido)
+        {
+            _context.PedidosDetalle.Remove(pedido);
+            await _context.SaveChangesAsync();
+        }
     }
 }

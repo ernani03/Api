@@ -10,5 +10,9 @@ namespace Api.Repositories
         Task UpdateAsync(Pedido pedido);
         Task DeleteAsync(Pedido pedido);
         bool Exists(int id);
+        Task<IEnumerable<PedidoDetalle>> GetDetalleByIdPedidoAsync(int id);
+        Task AddDetalleAsync(PedidoDetalle pedido);
+        Task<PedidoDetalle?> GetDetalleByIdAsync(int id);
+        Task DeleteDetalleAsync(PedidoDetalle pedido);
     }
 }
