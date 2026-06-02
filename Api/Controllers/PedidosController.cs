@@ -51,7 +51,7 @@ namespace Api.Controllers
             {
                 await _pedidoService.UpdatePedidoAsync(Pedido);
             }
-            catch (DbUpdateConcurrencyException)
+            catch (Exception ex)
             {
                 if (!_pedidoService.PedidoExists(id))
                 {

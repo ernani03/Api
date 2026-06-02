@@ -51,7 +51,7 @@ namespace Api.Controllers
             {
                 await _clienteService.UpdateClienteAsync(cliente);
             }
-            catch (DbUpdateConcurrencyException)
+            catch (Exception ex)
             {
                 if (!_clienteService.ClienteExists(id))
                 {

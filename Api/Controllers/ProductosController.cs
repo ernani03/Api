@@ -52,7 +52,7 @@ namespace Api.Controllers
             {
                 await _productoService.UpdateProductoAsync(producto);
             }
-            catch (DbUpdateConcurrencyException)
+            catch (Exception ex)
             {
                 if (!_productoService.ProductoExists(id))
                 {
